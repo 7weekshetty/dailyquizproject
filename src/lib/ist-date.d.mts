@@ -1,0 +1,18 @@
+export type Instant = Date | number | string;
+export const IST_OFFSET_MINUTES: number;
+export const QUIZ_OPEN_HOUR_IST: number;
+export const ATTEMPT_DURATION_SECONDS: number;
+export function istDateString(instant: Instant): string;
+export function istWallClockToDate(dateStr: string, hour?: number, minute?: number): Date;
+export function addDays(dateStr: string, days: number): string;
+export function quizWindow(quizDate: string): { startsAt: Date; endsAt: Date };
+export function isQuizOpen(quizDate: string, now: Instant): boolean;
+export function attemptDeadline(startedAt: Instant, quizEndsAt: Instant, durationSeconds?: number): Date;
+export function isoWeekday(dateStr: string): number;
+export function weekStart(dateStr: string): string;
+export function weekRange(dateStr: string): { startDate: string; endDate: string; startsAt: Date; endsAt: Date };
+export function daysInMonth(year: number, month: number): number;
+export function monthGrid(year: number, month: number): { days: string[]; leadingBlanks: number };
+export function greetingBand(instant: Instant): "morning" | "afternoon" | "evening";
+export function formatIst(instant: Instant, options?: Intl.DateTimeFormatOptions): string;
+export function formatQuizDate(dateStr: string): string;

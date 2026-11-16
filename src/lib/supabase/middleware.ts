@@ -1,0 +1,48 @@
+import { createServerClient } from "@supabase/ssr";
+import { NextResponse, type NextRequest } from "next/server";
+import { getSupabaseEnv } from "./env";
+
+const PROTECTED = ["/dashboard", "/daily-quiz", "/results", "/quiz-history", "/calendar", "/leaderboards", "/notifications", "/profile", "/admin"];
+const AUTH_PAGES = ["/login", "/signup", "/forgot-password"];
+
+const matches = (path: string, prefixes: string[]) => prefixes.some((p) => path === p || path.startsWith(`${p}/`));
+
+/** Refreshes the Supabase session cookie and gates protected routes. Role checks happen in the database, not here. */
+export async function updateSession(request: NextRequest) {
+  let response = NextResponse.next({ request });
+  const env = getSupabaseEnv();
+  if (!env) return response;
+
+  const supabase = createServerClient(env.url, env.key, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll();
+      },
+      setAll(cookiesToSet) {
+        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+        response = NextResponse.next({ request });
+        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+      },
+    },
+  });
+
+  // getUser() validates the JWT with the Auth server; never trust getSession() alone on the server.
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const path = request.nextUrl.pathname;
+
+  if (!user && matches(path, PROTECTED)) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    url.search = `?next=${encodeURIComponent(path + request.nextUrl.search)}`;
+    return NextResponse.redirect(url);
+  }
+  if (user && matches(path, AUTH_PAGES)) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/dashboard";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
+  return response;
+}
