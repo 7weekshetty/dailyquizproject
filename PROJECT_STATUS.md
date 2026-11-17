@@ -50,12 +50,17 @@ Caveat: integration tests use an emulated Supabase (stub `auth` schema, roles, d
 | Environment | Status | Verification |
 |---|---|---|
 | GitHub | pushed: 7weekshetty/dailyquizproject (private), main | CI green on the two fix commits before 48ec335; run for 48ec335 not yet confirmed |
-| Supabase production | not created | — |
-| Vercel | project dailyquizproject (team "Sathwik Shetty's projects"), Git-connected. Deployment of 48ec335 Ready. Deployment Protection ON (private); smoke-tested via bypass secret | Verified live: public pages 200, protected routes 307 to /login, /auth/signout POST 303, /auth/callback unsafe next sanitized. NOT verified: any signed-in flow (no Supabase) |
+| Supabase (hosted, project ref mbrlibimokxwgybpacer) | all 7 migrations applied via SQL Editor (supabase/all_migrations.sql); Supabase migration history NOT recorded | Verified by probe: anon key gets permission denied on RPCs and tables; Auth email signup enabled, confirmation required |
+| Vercel | project dailyquizproject (public Supabase env vars set for Production/Development; Preview not set) (team "Sathwik Shetty's projects"), Git-connected. Deployment of 48ec335 Ready. Deployment Protection ON (private); smoke-tested via bypass secret | Verified live: public pages 200, protected routes 307 to /login, /auth/signout POST 303, /auth/callback unsafe next sanitized. NOT verified: any signed-in flow (no Supabase) |
 | CI | workflow written, **never run** | — |
 
 ## Security review
 See `docs/security.md`. Automated checks pass locally. Not yet verified: behaviour against real Supabase Auth, PostgREST schema cache, real JWTs.
+
+## Real-project verification (reported by owner, not independently observed)
+- Owner signed up with email, confirmed via SQL (email link failed in their browser: PKCE needs the same browser), promoted the account to admin via SQL, and reports it worked.
+- NOT yet exercised in a browser by anyone: quiz player, admin forms, CSV import, publishing, leaderboards on the real project.
+- Email-link confirmation flow still unverified; token-hash callback support not implemented.
 
 ## Known issues and risks
 - Found and fixed during Vercel deploy: /reset-password prerendered and required env at build; middleware failed open without Supabase env (now fails closed); /auth/* returned 500 without env (now redirect).
