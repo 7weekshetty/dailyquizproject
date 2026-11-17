@@ -60,7 +60,8 @@ See `docs/security.md`. Automated checks pass locally. Not yet verified: behavio
 ## Real-project verification (reported by owner, not independently observed)
 - Owner signed up with email, confirmed via SQL (email link failed in their browser: PKCE needs the same browser), promoted the account to admin via SQL, and reports it worked.
 - NOT yet exercised in a browser by anyone: quiz player, admin forms, CSV import, publishing, leaderboards on the real project.
-- Email-link confirmation flow still unverified; token-hash callback support not implemented.
+- Owner reports (not observed by me): after setting Supabase Site URL / redirect URLs, a sign-up with a plus-alias test address worked and the confirmation link opened the app. Password-reset email flow NOT yet tested. Token-hash (cross-browser) callback support not implemented.
+- Vercel Deployment Protection changed to previews-only on request: production is PUBLIC (anonymous /login returns 200, /dashboard redirects to the app login). Open sign-up on a public site with unreviewed privacy/terms and no rate limiting is a launch risk. A bypass secret created for smoke testing should be revoked in Vercel settings.
 
 ## Known issues and risks
 - Found and fixed during Vercel deploy: /reset-password prerendered and required env at build; middleware failed open without Supabase env (now fails closed); /auth/* returned 500 without env (now redirect).
