@@ -11,7 +11,16 @@ const matches = (path: string, prefixes: string[]) => prefixes.some((p) => path 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
   const env = getSupabaseEnv();
-  if (!env) return response;
+  if (!env) {
+    // Fail CLOSED: with no auth backend configured, protected routes must never render.
+    if (matches(request.nextUrl.pathname, PROTECTED)) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+    return response;
+  }
 
   const supabase = createServerClient(env.url, env.key, {
     cookies: {
