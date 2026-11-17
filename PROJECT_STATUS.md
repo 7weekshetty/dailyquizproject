@@ -49,9 +49,9 @@ Caveat: integration tests use an emulated Supabase (stub `auth` schema, roles, d
 ## Deployment
 | Environment | Status | Verification |
 |---|---|---|
-| GitHub | not pushed | — |
+| GitHub | pushed: 7weekshetty/dailyquizproject (private), main | CI green on f03ead7 (quality + database jobs) |
 | Supabase production | not created | — |
-| Vercel | not deployed | — |
+| Vercel | project dailyquizproject created under "Sathwik Shetty's projects", linked to the GitHub repo. First git deployment BLOCKED (commit author dev@localhost not a Git account); re-pushing with a GitHub-linked author | not yet verified |
 | CI | workflow written, **never run** | — |
 
 ## Security review
