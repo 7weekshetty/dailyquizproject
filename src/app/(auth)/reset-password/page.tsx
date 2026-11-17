@@ -4,6 +4,7 @@ import { ResetForm } from "@/features/auth/AuthForms";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Choose a new password" };
+export const dynamic = "force-dynamic";
 
 export default async function ResetPage() {
   const supabase = await createClient();
