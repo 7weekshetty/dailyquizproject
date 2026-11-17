@@ -12,7 +12,7 @@ import { randomUUID } from "node:crypto";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
-const SUPABASE_STUB = `
+export const SUPABASE_STUB = `
 create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
 create role authenticator noinherit login password 'x'; grant anon, authenticated, service_role to authenticator;
 create schema auth;
