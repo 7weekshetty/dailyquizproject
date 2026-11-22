@@ -114,7 +114,7 @@ Earlier I said the button text was readable; that was optimistic. **Fix applied:
 - `supabase/demo_accounts.sql` creates accounts with a known password. Delete those accounts (the file ends with the statement) if it is ever run on a real project.
 
 ### 3.3 Verification gaps
-- Run `npm run build` (part of the project's quality gate) and fix anything it reports. It has not been run since these changes, and I avoided it so it would not disturb the running dev server.
+- `npm run build` was not run locally, but GitHub CI (which runs the build, tests, typecheck, lint and the database suites) passed on commit 053164d. The Vercel production deployment has not been checked.
 - Open the app in a browser and walk through: login via demo buttons, take the quiz with keyboard shortcuts, the leave-page warning, the mobile sticky bar, the results reveal, and sign-up. I could only check these through page output.
 - There are no automated tests for the demo store, the new results filter, or the quiz-player behavior. Playwright tests would cover them.
 

@@ -85,7 +85,7 @@ See `docs/security.md`. Automated checks pass locally. Not yet verified: behavio
 - `npm audit`: 8 advisories (7 moderate, 1 high) via Next's bundled PostCSS and dev tooling; not yet triaged individually.
 - No rate limiting; privacy/terms are unreviewed drafts (privacy notice now describes the activity log and optional preparing-for answer); account deletion undefined; no automatic expiry of activity events.
 - Offline demo mode is unsafe if ever deployed (unsigned admin cookie; demo credentials present in the client bundle). Not yet guarded against production builds. See docs/security.md.
-- `npm run build` has not been re-run since the 2026-11-22 changes.
+- Pushed to GitHub on 2026-11-22: CI (unit tests, typecheck, lint, build, database integration suites) passed on commit 053164d. Production deploy on Vercel not yet checked.
 - UI pages (including all 2026-11-22 changes) were type-checked and fetched in offline demo mode but **not exercised in a browser** (no Supabase project to run against); a11y/responsive review not performed.
 
 ## External setup required (owner decisions)
