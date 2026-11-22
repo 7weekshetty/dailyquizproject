@@ -58,6 +58,9 @@ Last updated: 2026-11-22 (revised after the contrast, documentation and privacy 
 - **Privacy notice rewritten** (`src/app/(public)/privacy/page.tsx`): now covers the optional "preparing for" answer, the three activity records, how data is used, essential cookies only, retention, and that administrators see only combined totals. Still a draft pending legal review.
 - **Working agreement:** documentation is updated in the same change as the code it describes.
 
+### 1.11 Pushed and deployed (2026-11-22)
+- GitHub: commits through a1af80a on main; CI green. Vercel (Git-connected) deployed automatically: live site serves the new landing page, /login 200, protected routes redirect to /login. Supabase: no new migration beyond 0008 (already applied). Signed-in production flows still unverified.
+
 ### 1.10 CSV template for question import
 - Admin > Question bank > Import CSV now has a **Download CSV template** button (`src/features/admin/forms.tsx`). The file (`dailyquiz-question-import-template.csv`) has the exact required header and two example rows using a real active category, with a UTF-8 byte-order mark so Excel shows non-English text correctly. The page also lists the active category names and the allowed values (correct option A to D or 1 to 4; difficulty easy, medium or hard; optional https source link). Admins should delete the two example rows before importing, or they are imported as drafts.
 - Template builder: `buildQuestionCsvTemplate` in `src/lib/csv.mjs`; a unit test checks it passes the same validation as an uploaded file. No database change.

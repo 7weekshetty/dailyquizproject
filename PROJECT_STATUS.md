@@ -69,6 +69,10 @@ Caveat: integration tests use an emulated Supabase (stub `auth` schema, roles, d
 ## Security review
 See `docs/security.md`. Automated checks pass locally. Not yet verified: behaviour against real Supabase Auth, PostgREST schema cache, real JWTs.
 
+## Deployment check after push (2026-11-22)
+- Commit a1af80a (CSV template): GitHub CI success; Vercel commit status "success". Live probe of https://dailyquizproject.vercel.app: / 200 and shows the new headline "One Quiz. Every Day.", /login 200, /dashboard 307 to /login when signed out. Not exercised: any signed-in flow on production, including the CSV template download.
+- No new database migration since 0008, so there was nothing further to apply to Supabase.
+
 ## Local connection to the hosted Supabase project (2026-11-22)
 - Local `.env.local` points at project ref mbrlibimokxwgybpacer with offline demo mode switched OFF (the flag line is commented out). Probe results: Auth health 200; anon key gets "permission denied" on `get_leaderboard` (migrations 0001 to 0007 present, grants intact); `track_event` was initially "not found in schema cache"; after the owner applied migration 0008 the same probe shows `track_event`, `admin_get_retention` and `events` present with anon denied.
 - The Supabase connector available to the assistant lists only the unrelated "Trisha LMS v2.0" project, not DailyQuiz, so the assistant cannot apply migrations to the DailyQuiz project. Migration 0008 was applied by the owner in the SQL Editor. The Supabase CLI cannot log in non-interactively here; a personal access token would be needed for CLI use.
