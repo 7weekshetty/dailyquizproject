@@ -6,7 +6,7 @@ import {
   archiveQuiz, importQuestions, publishQuiz, saveCategory, saveQuestion, saveQuiz, saveQuizQuestions,
   type ActionState,
 } from "./actions";
-import { validateQuestionCsv, QUESTION_CSV_HEADER, type CsvRowError } from "@/lib/csv.mjs";
+import { validateQuestionCsv, buildQuestionCsvTemplate, QUESTION_CSV_HEADER, type CsvRowError } from "@/lib/csv.mjs";
 
 function Msg({ state }: { state: ActionState }) {
   if (state?.error) return <div className="alert error" role="alert">{state.error}</div>;
@@ -92,6 +92,18 @@ export function ImportForm({ categoryNames }: { categoryNames: string[] }) {
   const [busy, setBusy] = useState(false);
   const input = useRef<HTMLInputElement>(null);
 
+  const downloadTemplate = () => {
+    const blob = new Blob([buildQuestionCsvTemplate(categoryNames[0])], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "dailyquiz-question-import-template.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
   const onFile = async (file: File | undefined) => {
     setStatus(null); setErrors([]); setRows([]);
     if (!file) return;
@@ -118,8 +130,14 @@ export function ImportForm({ categoryNames }: { categoryNames: string[] }) {
   return (
     <div className="stack">
       <div className="panel">
-        <p>Upload a CSV (max 250 rows) with exactly this header:</p>
+        <div className="row between" style={{ marginBottom: 12 }}>
+          <p style={{ margin: 0 }}>Start from the template, then upload your CSV (max 250 rows).</p>
+          <button className="secondary-button" type="button" onClick={downloadTemplate}>Download CSV template</button>
+        </div>
+        <p className="small muted">The template has the required header and two example rows. Replace or delete the examples before importing, or they will be imported as draft questions too.</p>
+        <p>The file must have exactly this header:</p>
         <pre className="small" style={{ overflowX: "auto", background: "var(--surface-2)", padding: 12, borderRadius: 6 }}>{QUESTION_CSV_HEADER.join(",")}</pre>
+        <p className="small muted">Category must match an active category exactly: {categoryNames.join(", ")}. difficulty is easy, medium or hard. source_url is optional but must be an https:// link (a source is required before a question can be verified).</p>
         <p className="small muted">correct_option is A–D or 1–4. Rows are imported as unverified drafts. The whole file is rejected if any row is invalid.</p>
         <div className="form-field">
           <label htmlFor="csv">CSV file</label>

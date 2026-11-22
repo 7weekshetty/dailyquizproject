@@ -9,6 +9,22 @@ export const MAX_QUESTION_ROWS = 250;
 export const MAX_INVITE_ROWS = 100;
 const DIFFICULTIES = new Set(["easy", "medium", "hard"]);
 
+/**
+ * Downloadable starter file for question import: the exact header plus two example rows that pass validation.
+ * Starts with a UTF-8 byte-order mark so Excel opens non-English text correctly (parseCsv strips it).
+ */
+export function buildQuestionCsvTemplate(categoryName = "General Knowledge") {
+  const esc = (v) => (/[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+  const rows = [
+    QUESTION_CSV_HEADER,
+    [categoryName, "Which gas do plants absorb for photosynthesis?", "Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen", "C",
+      "Plants take in carbon dioxide and release oxygen during photosynthesis.", "https://www.britannica.com/science/photosynthesis", "easy"],
+    [categoryName, "Who was the first Prime Minister of independent India?", "Sardar Patel", "Jawaharlal Nehru", "Lal Bahadur Shastri", "B. R. Ambedkar", "2",
+      "Jawaharlal Nehru served as Prime Minister from 1947 to 1964.", "", "medium"],
+  ];
+  return "\uFEFF" + rows.map((r) => r.map(esc).join(",")).join("\r\n") + "\r\n";
+}
+
 /** Parse CSV text into an array of string arrays. Handles quotes, escaped quotes, CRLF, embedded newlines. */
 export function parseCsv(text) {
   const src = text.replace(/^﻿/, "");

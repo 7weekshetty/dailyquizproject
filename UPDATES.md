@@ -58,6 +58,10 @@ Last updated: 2026-11-22 (revised after the contrast, documentation and privacy 
 - **Privacy notice rewritten** (`src/app/(public)/privacy/page.tsx`): now covers the optional "preparing for" answer, the three activity records, how data is used, essential cookies only, retention, and that administrators see only combined totals. Still a draft pending legal review.
 - **Working agreement:** documentation is updated in the same change as the code it describes.
 
+### 1.10 CSV template for question import
+- Admin > Question bank > Import CSV now has a **Download CSV template** button (`src/features/admin/forms.tsx`). The file (`dailyquiz-question-import-template.csv`) has the exact required header and two example rows using a real active category, with a UTF-8 byte-order mark so Excel shows non-English text correctly. The page also lists the active category names and the allowed values (correct option A to D or 1 to 4; difficulty easy, medium or hard; optional https source link). Admins should delete the two example rows before importing, or they are imported as drafts.
+- Template builder: `buildQuestionCsvTemplate` in `src/lib/csv.mjs`; a unit test checks it passes the same validation as an uploaded file. No database change.
+
 ### 1.9 Connected the local app to the hosted Supabase project
 - Offline demo mode was switched off in `.env.local` (line commented out; re-enable it to use the demo again) and the dev server restarted. Signed-out visits to protected pages redirect to `/login`; the demo cookie is ignored.
 - Probe of project mbrlibimokxwgybpacer: Auth healthy, migrations 0001 to 0007 in place. Migration 0008 was then applied by the owner in the SQL Editor and re-probed: `track_event` and `admin_get_retention` exist, anon is denied, and the `events` table is unreadable to anon.

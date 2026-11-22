@@ -24,6 +24,7 @@ See `docs/architecture.md`. Highlights: RPC-only access to answer data, quiz sna
 - **Design:** Inter variable font (heading 750 / sub-heading 600 / body 400); dark theme with greyish-black base, golden-brown accent and white text; UI polish (motion, depth, sidebar user block, medals, loading skeletons). Tokens and contrast rules: `docs/design-system.md`. White-on-gold pairings were raised to at least 4.5:1 (WCAG AA) on 2026-11-22.
 - **Landing page:** headline "One Quiz. Every Day." and six highlight cards (a sample question card was tried and removed).
 - **Quiz and results UX:** safer start (dashboard opens the rules page), score reveal after submit, correct/wrong dots and "Needs review" filter, keyboard shortcuts, timer ramp, leave-page warning, sticky mobile action bar; improved error and not-found pages; profile shows own stats.
+- **Question import:** admins can download a CSV template (header plus two valid example rows) from the import page.
 - **Signup:** optional "What are you preparing for?" stored in account metadata.
 - **Analytics (migration 0008):** `events` table, `track_event`, admin-only `admin_get_retention`, "Habit and retention" panel on the admin overview. Privacy notice updated to match (2026-11-22).
 - **Offline demo mode (development only):** `NEXT_PUBLIC_DEMO_OFFLINE=true` gives one-click Administrator and Student logins and in-memory sample data with no Supabase. Unsigned cookie: never deploy. Optional real accounts: `supabase/demo_accounts.sql`.
@@ -34,7 +35,7 @@ Practice mode, institutions/institution leaderboards, global search, bulk-invite
 ## Tests executed
 | Test | Command | Result | Date | Notes |
 |---|---|---|---|---|
-| Unit (IST, ranking, scoring, streaks, CSV) | `npm test` | 20/20 pass | 2026-11-16 | |
+| Unit (IST, ranking, scoring, streaks, CSV incl. import template) | `npm test` | 21/21 pass | 2026-11-22 | template test added 2026-11-22 |
 | Integration: lifecycle | `node --test tests/integration/lifecycle.test.mjs` | 12/12 pass | 2026-11-16 | real PostgreSQL 18 embedded; concurrent starts, deadline cap, timeout, idempotent finalize |
 | Integration: leaderboards/dashboard | `.../leaderboard.test.mjs` | 10/10 pass | 2026-11-16 | ties 1,2,2,4; Mon–Sun IST; own rank outside page |
 | Integration: security/RLS | `.../security.test.mjs` | 11/11 pass | 2026-11-16 | |

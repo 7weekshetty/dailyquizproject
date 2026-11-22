@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseCsv, validateQuestionCsv, QUESTION_CSV_HEADER } from "../../src/lib/csv.mjs";
+import { parseCsv, validateQuestionCsv, buildQuestionCsvTemplate, QUESTION_CSV_HEADER } from "../../src/lib/csv.mjs";
 
 const H = QUESTION_CSV_HEADER.join(",");
 const cats = ["General Knowledge", "Indian History"];
@@ -62,4 +62,13 @@ test("row limit enforced", () => {
 test("role/status columns are not accepted (strict header)", () => {
   const r = validateQuestionCsv(`${H},verification_status\n${good},verified`, cats);
   assert.equal(r.ok, false);
+});
+
+test("downloadable template has the exact header and its example rows pass validation", () => {
+  const text = buildQuestionCsvTemplate("General Knowledge");
+  assert.ok(text.startsWith("\uFEFF"));
+  assert.equal(parseCsv(text)[0].join(","), QUESTION_CSV_HEADER.join(","));
+  const result = validateQuestionCsv(text, ["General Knowledge"]);
+  assert.equal(result.ok, true, JSON.stringify(result.errors));
+  assert.equal(result.rows.length, 2);
 });

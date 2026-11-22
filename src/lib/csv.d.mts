@@ -16,3 +16,6 @@ export function validateQuestionCsv(
   text: string,
   activeCategories: string[],
 ): { ok: boolean; errors: CsvRowError[]; rows: ParsedQuestionRow[] };
+
+/** Downloadable starter CSV (BOM + exact header + two valid example rows). */
+export function buildQuestionCsvTemplate(categoryName?: string): string;

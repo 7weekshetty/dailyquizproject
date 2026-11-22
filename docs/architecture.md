@@ -29,6 +29,9 @@ A minimal first-party event log (`public.events`: `app_open`, `quiz_start`, `qui
 ## Offline demo layer (development only)
 When `NEXT_PUBLIC_DEMO_OFFLINE=true` and a `dq_demo` cookie is present, `createClient()` returns a marker client and `rpc()` dispatches to an in-memory implementation of the same RPC contracts (`src/lib/demo/store.ts`) instead of Supabase. Pages, actions and components are unchanged. Data lives in the Node process and resets on restart. See docs/security.md for the risk.
 
+## Question import
+CSV import is validated twice: in the browser for row-level feedback (`src/lib/csv.mjs`) and again in `admin_import_questions`. The import page offers a downloadable template built by `buildQuestionCsvTemplate`, which is unit-tested against the same validator so the template can never drift from the accepted format.
+
 ## Frontend conventions
 One stylesheet (`src/app/globals.css`) with design tokens; server components fetch via `rpc()`; client components only for the quiz player, navigation and forms. See docs/design-system.md.
 
