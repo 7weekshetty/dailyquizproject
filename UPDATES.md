@@ -58,6 +58,9 @@ Last updated: 2026-11-22 (revised after the contrast, documentation and privacy 
 - **Privacy notice rewritten** (`src/app/(public)/privacy/page.tsx`): now covers the optional "preparing for" answer, the three activity records, how data is used, essential cookies only, retention, and that administrators see only combined totals. Still a draft pending legal review.
 - **Working agreement:** documentation is updated in the same change as the code it describes.
 
+### 1.23 Pushed and deployed (commit d85ae23)
+- GitHub CI green; Vercel auto-deployed and the live site was probed (see PROJECT_STATUS.md). Supabase unchanged: no new migration since 0008.
+
 ### 1.22 Yellow primary buttons (2026-11-22)
 - Primary buttons ("Create a free account", "Open today's quiz", Sign in, Submit, Import and similar), active tabs, selected answers, answered-question markers and the hero button are now yellow `#FFF500` with near-black text (18.1:1), hover `#E8DC00`. Text selection and the progress bar follow. The hero card and avatar stay blue. Contrast on the yellow replaces the earlier white-on-blue figures in docs/design-system.md. Not verified in a browser.
 

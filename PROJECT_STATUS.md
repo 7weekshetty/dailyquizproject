@@ -70,6 +70,9 @@ Caveat: integration tests use an emulated Supabase (stub `auth` schema, roles, d
 ## Security review
 See `docs/security.md`. Automated checks pass locally. Not yet verified: behaviour against real Supabase Auth, PostgREST schema cache, real JWTs.
 
+## Deployment check: single theme, yellow buttons, admin leaderboards (2026-11-22, commit d85ae23)
+- GitHub CI success; Vercel status success (auto-deployed from main). Live probe of https://dailyquizproject.vercel.app: / 200 without the theme toggle, with "One Quiz. Every Day."; /login, /signup, /privacy, /terms, /how-it-works 200; Privacy and Terms no longer show the legal-review banner; /dashboard and /admin/leaderboards 307 to /login when signed out; served CSS has no data-theme rules, heading #FFFFFF and primary #FFF500. No database change in this release, so nothing was applied to Supabase. Not exercised: signed-in flows and the visual result in a browser. Legal review of Privacy/Terms is still outstanding.
+
 ## Deployment check: theme and brand update (2026-11-22, commit 9643018)
 - GitHub CI success; Vercel status success (auto-deployed from main). Live probe of https://dailyquizproject.vercel.app: / 200 with the light theme default, "One Quiz. Every Day." and the theme toggle; /login 200; /privacy 200; /dashboard 307 to /login when signed out; served CSS contains Poppins, the light gradient, the dark light-blue (#6CB2FF) and the softened yellow (#FFE14D). No database change in this release, so nothing was applied to Supabase. Not exercised: signed-in flows and the visual result in a browser.
 
