@@ -55,7 +55,7 @@ Caveat: integration tests use an emulated Supabase (stub `auth` schema, roles, d
 | 0005 leaderboards_dashboard | boards, ranks, streaks, metrics | applied+tested | applied |
 | 0006 admin_rpc | admin content/user/metrics RPCs | applied+tested | applied |
 | 0007 grants_and_reference_data | grant reset, 20 categories | applied+tested | applied (SQL Editor) |
-| 0008 product_analytics | events table, track_event, admin_get_retention | applied+tested | **not applied** (apply only this file to the existing project) |
+| 0008 product_analytics | events table, track_event, admin_get_retention | applied+tested | applied by owner via SQL Editor 2026-11-22; verified by anon probe (functions exist, anon denied, events table unreadable) |
 
 ## Deployment
 | Environment | Status | Verification |
@@ -67,6 +67,11 @@ Caveat: integration tests use an emulated Supabase (stub `auth` schema, roles, d
 
 ## Security review
 See `docs/security.md`. Automated checks pass locally. Not yet verified: behaviour against real Supabase Auth, PostgREST schema cache, real JWTs.
+
+## Local connection to the hosted Supabase project (2026-11-22)
+- Local `.env.local` points at project ref mbrlibimokxwgybpacer with offline demo mode switched OFF (the flag line is commented out). Probe results: Auth health 200; anon key gets "permission denied" on `get_leaderboard` (migrations 0001 to 0007 present, grants intact); `track_event` was initially "not found in schema cache"; after the owner applied migration 0008 the same probe shows `track_event`, `admin_get_retention` and `events` present with anon denied.
+- The Supabase connector available to the assistant lists only the unrelated "Trisha LMS v2.0" project, not DailyQuiz, so the assistant cannot apply migrations to the DailyQuiz project. Migration 0008 was applied by the owner in the SQL Editor. The Supabase CLI cannot log in non-interactively here; a personal access token would be needed for CLI use.
+- No signed-in flow against the hosted project has been exercised by the assistant yet.
 
 ## Real-project verification (reported by owner, not independently observed)
 - Owner signed up with email, confirmed via SQL (email link failed in their browser: PKCE needs the same browser), promoted the account to admin via SQL, and reports it worked.

@@ -58,6 +58,12 @@ Last updated: 2026-11-22 (revised after the contrast, documentation and privacy 
 - **Privacy notice rewritten** (`src/app/(public)/privacy/page.tsx`): now covers the optional "preparing for" answer, the three activity records, how data is used, essential cookies only, retention, and that administrators see only combined totals. Still a draft pending legal review.
 - **Working agreement:** documentation is updated in the same change as the code it describes.
 
+### 1.9 Connected the local app to the hosted Supabase project
+- Offline demo mode was switched off in `.env.local` (line commented out; re-enable it to use the demo again) and the dev server restarted. Signed-out visits to protected pages redirect to `/login`; the demo cookie is ignored.
+- Probe of project mbrlibimokxwgybpacer: Auth healthy, migrations 0001 to 0007 in place. Migration 0008 was then applied by the owner in the SQL Editor and re-probed: `track_event` and `admin_get_retention` exist, anon is denied, and the `events` table is unreadable to anon.
+- The assistant's Supabase connector only sees the unrelated "Trisha LMS v2.0" project (left untouched), so the owner applied 0008 in the SQL Editor (the CLI cannot log in non-interactively in this environment; a personal access token would be required).
+- With demo mode off, the demo-login buttons are hidden; sign in with your real admin account, or run `supabase/demo_accounts.sql` to create the two demo accounts.
+
 ### 1.7 Signup and analytics (from the UX strategy)
 - Signup asks "What are you preparing for?" (optional) and stores the answer in the account's metadata; no database change needed.
 - **Migration `supabase/migrations/20260101000008_product_analytics.sql`**: `events` table (app opened, quiz started, quiz submitted; no free text), `track_event` function, and an admin-only `admin_get_retention` report. `supabase/all_migrations.sql` was regenerated to include it.
@@ -71,7 +77,7 @@ Last updated: 2026-11-22 (revised after the contrast, documentation and privacy 
 
 | Item | Why it is not done | What it needs |
 |---|---|---|
-| **Apply migration 0008 to the hosted Supabase project** | I do not have access to your database and did not want to change it unasked | Paste only `20260101000008_product_analytics.sql` into the Supabase SQL Editor. Do not paste `all_migrations.sql`; it is for empty projects. Until then, event recording fails silently and the retention panel is hidden. |
+| ~~Apply migration 0008 to the hosted Supabase project~~ | DONE 2026-11-22 by the owner | Still to do: sign in against the real project and confirm events are recorded and the retention panel appears (it shows once an admin loads the overview) |
 | Create the two demo accounts in hosted Supabase (optional) | Not needed for offline demo mode | Run `supabase/demo_accounts.sql` in the SQL Editor, and only on a non-production project |
 | Reminders (email or WhatsApp) | Needs a delivery channel and sender setup | Decision on channel, plus consent and unsubscribe handling |
 | Topic and exam-based quizzes | Needs a content plan and schema changes | Use the "preparing for" answer to choose or tag quizzes |
