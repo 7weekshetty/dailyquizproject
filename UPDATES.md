@@ -58,6 +58,31 @@ Last updated: 2026-11-22 (revised after the contrast, documentation and privacy 
 - **Privacy notice rewritten** (`src/app/(public)/privacy/page.tsx`): now covers the optional "preparing for" answer, the three activity records, how data is used, essential cookies only, retention, and that administrators see only combined totals. Still a draft pending legal review.
 - **Working agreement:** documentation is updated in the same change as the code it describes.
 
+### 1.17 Softer yellow in light mode
+- The pure brand yellow `#FFF500` was too vibrant against the blue gradient (fully saturated lemon-green-leaning yellow, vibrates next to saturated blue, tiring in large fills). Light mode now uses a warmer, softer yellow: `#FFEA70` for highlighted text, key figures and active states, and `#FFE14D` (hover `#F5D53A`) for primary buttons, with near-black text (16.0:1). The owner then asked for "soft, a little bit bright", so the values were nudged brighter than the first softening (`#FFE07A` / `#FFD23F`). Rationale and the one-block revert are in `docs/design-system.md`. `--brand-yellow #FFF500` stays as the reference brand token. Not verified in a browser.
+
+### 1.16 Logo layout
+- "by fundabuoy" now sits right beside "DailyQuiz" on one line (baseline-aligned, never wraps; gap first 8px, then tightened to 4px at the owner's request) in the sidebar, mobile bar and public and sign-in headers. This replaces the earlier stacked layout with a 6px gap.
+
+### 1.15 Dark-mode background gradient
+- The dark page background is now a graphite gradient with the same shape as light mode (115 degrees, four stops: `#353840`, `#26282d`, `#1a1b1e`, `#08090a`) instead of a flat colour. Cards stay `#26272b`. Contrast on the lightest stop: white 11.7, muted grey 6.9, light blue 5.3 (all above 4.5). Not verified in a browser.
+
+### 1.14 Logo text white
+- The "DailyQuiz" name at the top left (sidebar, mobile bar, public and sign-in headers) is now always white in both modes; in dark mode it had picked up the light-blue heading colour. The small "by funda|buoy" wordmark keeps its brand colours.
+
+### 1.13 Dark mode (2026-11-22)
+- Background kept as it was (graphite `#1c1d20`, cards `#26272b`). Emphasis and highlight text (headings, links, stat figures, active states, the landing headline gradient) changed from gold to light blue `#6CB2FF` (7.6:1 on the page, 6.7:1 on cards). Buttons, active tabs, the hero card and the avatar use deeper brand blues so white text on them passes (5.3:1 or better). Options considered and why this was chosen are in `docs/design-system.md`. Rank medals stay gold/silver/bronze.
+- Not verified in a browser.
+
+### 1.12 Light and dark modes; fundabuoy brand design system (light mode)
+- **Two modes with a toggle** (Moon/Sun button in the sidebar, public header and sign-in header; choice saved per browser; no flash on load). Light is the default.
+- **Light mode = the fundabuoy brief:** page gradient `115deg #1876EF, #104D9C 27%, #08244A 65%, #000204`; white Inter 400 body text at 16px / line height 1.68; yellow `#FFF500` for emphasis (primary buttons, stat figures, active states, the highlighted words "Every Day." on the landing headline); light grey `#D9D9D9` for secondary text; wordmark funda `#A5AFBF` + buoy `#2565B7` (new `Brand` component used in the shell, public header and auth header).
+- **Typography (applies to both modes):** Poppins (400 to 900) for headlines, page and section titles, stats, scores, timer and the brand name (h1 800, h2 700, h3 600); Inter for body, navigation (500), buttons (600) and small supporting headings (700). Quiz questions and answer options use Inter 400 in white, as the brief requires (class `question-prompt`).
+- **Dark mode:** see 1.13 (graphite background kept, light-blue emphasis).
+- **Tokenised styling:** all colours now come from tokens in `globals.css` (no raw colour values in components), so a mode or palette change is a token edit. Details and contrast ratios: `docs/design-system.md`.
+- Verified: type check, lint, public and signed-in pages (offline demo) render, Poppins and Inter load, toggle and wordmark present. **Not verified in a browser**: the look of every page in both modes.
+- Known caveats: white text directly on the brightest gradient corner is 4.3:1 (just under AA) and the wordmark "buoy" colour is 3.0:1 on navy (fixed by the brief); see docs/design-system.md. The brief calls this "light mode" but it is visually a dark-blue theme; the toggle labels are Light/Dark accordingly.
+
 ### 1.11 Pushed and deployed (2026-11-22)
 - GitHub: commits through a1af80a on main; CI green. Vercel (Git-connected) deployed automatically: live site serves the new landing page, /login 200, protected routes redirect to /login. Supabase: no new migration beyond 0008 (already applied). Signed-in production flows still unverified.
 

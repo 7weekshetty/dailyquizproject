@@ -6,7 +6,7 @@ export default function Landing() {
     <>
       <section className="landing-hero">
         <span className="eyebrow">Daily learning habit</span>
-        <h1>One Quiz. Every Day.</h1>
+        <h1>One Quiz. <span className="hl">Every Day.</span></h1>
         <p className="muted" style={{ fontSize: "1.1rem", maxWidth: 620 }}>
           Ten questions, five minutes, one attempt. Build a daily learning habit for school, college and competitive exams, and see how you rank fairly each day, week and all-time.
         </p>

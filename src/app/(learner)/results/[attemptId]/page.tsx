@@ -71,7 +71,7 @@ export default async function ResultsPage({ params, searchParams }: { params: Pr
               {q.selected_option === null ? "Unanswered" : q.is_correct ? "Correct (+10)" : "Incorrect"}
             </span>
           </div>
-          <h2 id={`q-${q.order}`}>{q.prompt}</h2>
+          <h2 id={`q-${q.order}`} className="question-prompt">{q.prompt}</h2>
           <ul className="options">
             {q.options.map((text, i) => {
               const isCorrect = i === q.correct_index;

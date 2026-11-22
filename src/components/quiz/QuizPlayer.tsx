@@ -165,7 +165,7 @@ export function QuizPlayer({ content }: { content: AttemptContent }) {
 
       <div className="panel">
         <p className="small muted">{q.category}</p>
-        <h2 id="question-heading">{q.prompt}</h2>
+        <h2 id="question-heading" className="question-prompt">{q.prompt}</h2>
         <div role="radiogroup" aria-labelledby="question-heading" className="options">
           {q.options.map((text, i) => {
             const checked = answers[q.id] === i;

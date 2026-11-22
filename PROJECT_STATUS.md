@@ -21,7 +21,7 @@ See `docs/architecture.md`. Highlights: RPC-only access to answer data, quiz sna
 - Admin UI: overview, Quiz Studio, question bank, CSV import (all-or-nothing), verification queue, categories, users, attempts, analytics, audit logs.
 
 ## Added since 2026-11-16 (uncommitted; local only)
-- **Design:** Inter variable font (heading 750 / sub-heading 600 / body 400); dark theme with greyish-black base, golden-brown accent and white text; UI polish (motion, depth, sidebar user block, medals, loading skeletons). Tokens and contrast rules: `docs/design-system.md`. White-on-gold pairings were raised to at least 4.5:1 (WCAG AA) on 2026-11-22.
+- **Design:** two colour modes with a toggle (2026-11-22): light = fundabuoy brand system (default), dark = graphite with light-blue emphasis; Poppins display + Inter body fonts; UI polish (motion, depth, sidebar user block, medals, loading skeletons). Tokens and contrast rules: `docs/design-system.md`. White-on-gold pairings were raised to at least 4.5:1 (WCAG AA) on 2026-11-22.
 - **Landing page:** headline "One Quiz. Every Day." and six highlight cards (a sample question card was tried and removed).
 - **Quiz and results UX:** safer start (dashboard opens the rules page), score reveal after submit, correct/wrong dots and "Needs review" filter, keyboard shortcuts, timer ramp, leave-page warning, sticky mobile action bar; improved error and not-found pages; profile shows own stats.
 - **Question import:** admins can download a CSV template (header plus two valid example rows) from the import page.

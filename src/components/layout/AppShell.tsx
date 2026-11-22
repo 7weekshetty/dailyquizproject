@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { Brand } from "@/components/ui/Brand";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
@@ -52,14 +54,14 @@ export function AppShell({ children, isAdmin, displayName }: { children: React.R
   return (
     <div className="app-shell">
       <header className="topbar">
-        <Link href="/dashboard" className="brand"><strong>DailyQuiz</strong><span>by fundabuoy</span></Link>
+        <Brand href="/dashboard" />
         <button className="secondary-button menu-toggle" aria-expanded={open} aria-controls="sidebar" onClick={() => setOpen((v) => !v)}>
           {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           <span className="sr-only">{open ? "Close" : "Open"} menu</span>
         </button>
       </header>
       <aside id="sidebar" className="sidebar" data-open={open}>
-        <Link href="/dashboard" className="brand"><strong>DailyQuiz</strong><span>by fundabuoy</span></Link>
+        <Brand href="/dashboard" />
         <nav aria-label={inAdmin ? "Administration" : "Main"}>
           <ul className="nav">{renderItems(inAdmin ? ADMIN : LEARNER)}</ul>
           {isAdmin && (
@@ -77,6 +79,7 @@ export function AppShell({ children, isAdmin, displayName }: { children: React.R
             <span className="avatar" aria-hidden="true">{displayName.trim().charAt(0).toUpperCase() || "?"}</span>
             <div style={{ minWidth: 0 }}><div className="name">{displayName}</div><div className="role">{isAdmin ? "Administrator" : "Learner"}</div></div>
           </div>
+          <ThemeToggle withLabel />
           <form action="/auth/signout" method="post">
             <button className="secondary-button" type="submit"><LogOut size={16} aria-hidden="true" /> Sign out</button>
           </form>
