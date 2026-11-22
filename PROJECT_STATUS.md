@@ -1,6 +1,6 @@
 # DailyQuiz Project Status
 
-_Last updated: 2026-11-16_
+_Last updated: 2026-11-22_ (see also `UPDATES.md` for the detailed change log and open items)
 
 ## Current phase
 Phases 0–9 implemented and verified **locally**. Phase 10 (GitHub / Supabase production / Vercel) is **not done** and is blocked on owner decisions (see External setup).
@@ -17,11 +17,19 @@ See `docs/architecture.md`. Highlights: RPC-only access to answer data, quiz sna
 ## Completed (implemented + locally tested)
 - Next.js 15 / React 19 / strict TS app, single CSS design system, responsive shell, accessible quiz player (server-authoritative timer, retry-safe saves, confirm dialog).
 - Auth: signup/login/logout/forgot/reset/callback, protected routes, suspended-account handling, open-redirect guard.
-- Database (7 migrations): profiles + protected roles, categories (20 seeded), questions + verification workflow, quizzes + immutable snapshots + DB publication validation, attempts/answers/points ledger/notifications, learner RPCs, leaderboards (daily/weekly/all-time, own rank), dashboard/streaks/calendar, admin RPCs, audit log, grant hardening.
+- Database (8 migrations, incl. 0008 analytics below): profiles + protected roles, categories (20 seeded), questions + verification workflow, quizzes + immutable snapshots + DB publication validation, attempts/answers/points ledger/notifications, learner RPCs, leaderboards (daily/weekly/all-time, own rank), dashboard/streaks/calendar, admin RPCs, audit log, grant hardening.
 - Admin UI: overview, Quiz Studio, question bank, CSV import (all-or-nothing), verification queue, categories, users, attempts, analytics, audit logs.
 
+## Added since 2026-11-16 (uncommitted; local only)
+- **Design:** Inter variable font (heading 750 / sub-heading 600 / body 400); dark theme with greyish-black base, golden-brown accent and white text; UI polish (motion, depth, sidebar user block, medals, loading skeletons). Tokens and contrast rules: `docs/design-system.md`. White-on-gold pairings were raised to at least 4.5:1 (WCAG AA) on 2026-11-22.
+- **Landing page:** headline "One Quiz. Every Day." and six highlight cards (a sample question card was tried and removed).
+- **Quiz and results UX:** safer start (dashboard opens the rules page), score reveal after submit, correct/wrong dots and "Needs review" filter, keyboard shortcuts, timer ramp, leave-page warning, sticky mobile action bar; improved error and not-found pages; profile shows own stats.
+- **Signup:** optional "What are you preparing for?" stored in account metadata.
+- **Analytics (migration 0008):** `events` table, `track_event`, admin-only `admin_get_retention`, "Habit and retention" panel on the admin overview. Privacy notice updated to match (2026-11-22).
+- **Offline demo mode (development only):** `NEXT_PUBLIC_DEMO_OFFLINE=true` gives one-click Administrator and Student logins and in-memory sample data with no Supabase. Unsigned cookie: never deploy. Optional real accounts: `supabase/demo_accounts.sql`.
+
 ## Not implemented (intentionally; not shown in UI)
-Practice mode, institutions/institution leaderboards, global search, bulk-invite Edge Function, Playwright E2E, rate limiting, password-reset/invite email flow verification against a real Supabase.
+Practice mode, institutions/institution leaderboards, global search, bulk-invite Edge Function, Playwright E2E, rate limiting, password-reset/invite email flow verification against a real Supabase, reminders, topic-based quizzes.
 
 ## Tests executed
 | Test | Command | Result | Date | Notes |
@@ -31,6 +39,8 @@ Practice mode, institutions/institution leaderboards, global search, bulk-invite
 | Integration: leaderboards/dashboard | `.../leaderboard.test.mjs` | 10/10 pass | 2026-11-16 | ties 1,2,2,4; Mon–Sun IST; own rank outside page |
 | Integration: security/RLS | `.../security.test.mjs` | 11/11 pass | 2026-11-16 | |
 | Integration: admin | `.../admin.test.mjs` | 10/10 pass | 2026-11-16 | includes seed.sql |
+| Integration: analytics | `.../analytics.test.mjs` | 4/4 pass | 2026-11-22 | track_event, daily app_open dedupe, no direct access, retention report |
+| Integration: all suites, single command | `npm run test:integration` | 47/47 pass | 2026-11-22 | resolves the earlier "hung once" caveat for this run |
 | Typecheck / Lint | `npm run typecheck`, `npm run lint` | clean | 2026-11-16 | |
 | Build | `npm run build` (placeholder env) | success, 34 routes | 2026-11-16 | before final small edits; re-run in CI |
 Caveat: integration tests use an emulated Supabase (stub `auth` schema, roles, default privileges), **not** a real Supabase project. Running them all via one `npm run test:integration` invocation hung once on this machine (stray server from a failed boot, since fixed); suites were run individually. Not yet re-verified as a single command.
@@ -38,13 +48,14 @@ Caveat: integration tests use an emulated Supabase (stub `auth` schema, roles, d
 ## Database migrations
 | Migration | Purpose | Local (embedded PG) | Remote |
 |---|---|---|---|
-| 0001 foundation | profiles, role protection, audit, clock | applied+tested | **not applied** |
-| 0002 content | categories, questions, quizzes, snapshots | applied+tested | not applied |
-| 0003 attempts_ledger | attempts, answers, ledger, finalize core | applied+tested | not applied |
-| 0004 learner_rpc | start/save/finalize/review/history/calendar/notifications | applied+tested | not applied |
-| 0005 leaderboards_dashboard | boards, ranks, streaks, metrics | applied+tested | not applied |
-| 0006 admin_rpc | admin content/user/metrics RPCs | applied+tested | not applied |
-| 0007 grants_and_reference_data | grant reset, 20 categories | applied+tested | not applied |
+| 0001 foundation | profiles, role protection, audit, clock | applied+tested | applied (SQL Editor) |
+| 0002 content | categories, questions, quizzes, snapshots | applied+tested | applied |
+| 0003 attempts_ledger | attempts, answers, ledger, finalize core | applied+tested | applied |
+| 0004 learner_rpc | start/save/finalize/review/history/calendar/notifications | applied+tested | applied |
+| 0005 leaderboards_dashboard | boards, ranks, streaks, metrics | applied+tested | applied |
+| 0006 admin_rpc | admin content/user/metrics RPCs | applied+tested | applied |
+| 0007 grants_and_reference_data | grant reset, 20 categories | applied+tested | applied (SQL Editor) |
+| 0008 product_analytics | events table, track_event, admin_get_retention | applied+tested | **not applied** (apply only this file to the existing project) |
 
 ## Deployment
 | Environment | Status | Verification |
@@ -65,10 +76,12 @@ See `docs/security.md`. Automated checks pass locally. Not yet verified: behavio
 
 ## Known issues and risks
 - Found and fixed during Vercel deploy: /reset-password prerendered and required env at build; middleware failed open without Supabase env (now fails closed); /auth/* returned 500 without env (now redirect).
-- Supabase not connected anywhere (local Docker on hold; hosted project pending). supabase/all_migrations.sql (generated by scripts/build-combined-sql.mjs) applies cleanly on fresh embedded Postgres but is untested on real Supabase.
+- Supabase not connected anywhere (the hosted Supabase project is the database; no local Docker or WSL stack is used). supabase/all_migrations.sql (generated by scripts/build-combined-sql.mjs) applies cleanly on fresh embedded Postgres but is untested on real Supabase.
 - `npm audit`: 8 advisories (7 moderate, 1 high) via Next's bundled PostCSS and dev tooling; not yet triaged individually.
-- No rate limiting; privacy/terms are unreviewed drafts; account deletion undefined.
-- UI pages were type-checked and built but **not exercised in a browser** (no Supabase project to run against); a11y/responsive review not performed.
+- No rate limiting; privacy/terms are unreviewed drafts (privacy notice now describes the activity log and optional preparing-for answer); account deletion undefined; no automatic expiry of activity events.
+- Offline demo mode is unsafe if ever deployed (unsigned admin cookie; demo credentials present in the client bundle). Not yet guarded against production builds. See docs/security.md.
+- `npm run build` has not been re-run since the 2026-11-22 changes.
+- UI pages (including all 2026-11-22 changes) were type-checked and fetched in offline demo mode but **not exercised in a browser** (no Supabase project to run against); a11y/responsive review not performed.
 
 ## External setup required (owner decisions)
 1. **Supabase:** create a dedicated DailyQuiz project (may incur cost) — do not reuse "Trisha LMS v2.0". Then apply migrations.

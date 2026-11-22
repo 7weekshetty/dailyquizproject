@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireProfile } from "@/lib/session";
 import { rpc } from "@/lib/rpc";
+import { track } from "@/lib/track";
 import { PageHead, StatCard, EmptyState, Alert } from "@/components/ui/ui";
-import { StartButton } from "@/components/quiz/StartButton";
 import { formatIst, formatQuizDate, greetingBand } from "@/lib/ist-date.mjs";
 import type { ActivityDay, DailyQuizState, DashboardMetrics } from "@/types";
 
@@ -13,7 +13,8 @@ const rankText = (r: { rank: number } | null) => (r ? `#${r.rank}` : "—");
 
 export default async function Dashboard() {
   const { supabase, profile } = await requireProfile();
-  const [state, metrics, activity] = await Promise.all([
+  const [, state, metrics, activity] = await Promise.all([
+    track(supabase, "app_open").then(() => null),
     rpc<DailyQuizState>(supabase, "get_daily_quiz_state"),
     rpc<DashboardMetrics>(supabase, "get_my_dashboard_metrics"),
     rpc<ActivityDay[]>(supabase, "get_my_official_activity", { p_days: 14 }),
@@ -32,8 +33,8 @@ export default async function Dashboard() {
         {state.availability === "closed" && <p>Today&apos;s quiz has closed.</p>}
         {state.quiz && state.availability === "open" && !a && (
           <>
-            <p>{state.quiz.title}: 10 questions, 5 minutes, one attempt. Closes at midnight IST.</p>
-            <StartButton />
+            <p>{state.quiz.title}: 10 questions, 5 minutes, one attempt. You will see the rules before the timer starts.</p>
+            <Link className="primary-button" href="/daily-quiz">Open today&apos;s quiz</Link>
           </>
         )}
         {a?.status === "in_progress" && (
@@ -51,7 +52,7 @@ export default async function Dashboard() {
       </section>
 
       <section className="grid cols-4" aria-label="Your numbers">
-        <StatCard label="Total points" value={metrics.total_points} />
+        <StatCard label="Total points" value={metrics.total_points} accent />
         <StatCard label="Quizzes completed" value={metrics.quizzes_completed} />
         <StatCard label="Average score" value={metrics.average_score ?? "—"} hint={metrics.average_score === null ? "Complete a quiz to see this" : "out of 100"} />
         <StatCard label="Accuracy" value={metrics.accuracy_percent === null ? "—" : `${metrics.accuracy_percent}%`} />

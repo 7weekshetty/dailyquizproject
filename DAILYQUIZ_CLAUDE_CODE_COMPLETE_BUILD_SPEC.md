@@ -1673,7 +1673,7 @@ Create `.github/workflows/ci.yml` to:
 6. Run lint.
 7. Run production build.
 
-Use build-only placeholder public Supabase values in CI if the Next.js build requires them. Do not use production secrets for ordinary CI. Add database migration validation in a Docker-enabled job when the local Supabase stack is configured.
+Use build-only placeholder public Supabase values in CI if the Next.js build requires them. Do not use production secrets for ordinary CI. Database migration validation runs against embedded PostgreSQL (`npm run test:integration`); no Docker is needed.
 
 ## 21.3 Git workflow
 

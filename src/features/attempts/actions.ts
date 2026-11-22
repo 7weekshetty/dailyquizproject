@@ -6,6 +6,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { rpc } from "@/lib/rpc";
 import { AppError, errorMessage } from "@/lib/errors";
+import { track } from "@/lib/track";
 import type { AttemptInfo } from "@/types";
 
 const uuid = z.string().uuid();
@@ -17,6 +18,7 @@ export async function startAttempt(_prev: StartState): Promise<StartState> {
   try {
     const supabase = await createClient();
     await rpc<AttemptInfo>(supabase, "start_daily_attempt");
+    await track(supabase, "quiz_start");
   } catch (e) {
     return { error: errorMessage(e) };
   }
@@ -47,6 +49,7 @@ export async function submitAttempt(attemptId: string): Promise<SubmitResult> {
     const id = uuid.parse(attemptId);
     const supabase = await createClient();
     await rpc<AttemptInfo>(supabase, "finalize_attempt", { p_attempt_id: id });
+    await track(supabase, "quiz_submit");
     revalidatePath("/dashboard");
     revalidatePath("/daily-quiz");
     return { ok: true };

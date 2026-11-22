@@ -31,9 +31,9 @@ export function QuizPlayer({ content }: { content: AttemptContent }) {
   const deadline = useMemo(() => new Date(attempt.deadline_at).getTime(), [attempt.deadline_at]);
 
   const goToResults = useCallback(() => {
-    router.replace("/daily-quiz");
+    router.replace(`/results/${attempt.attempt_id}`);
     router.refresh();
-  }, [router]);
+  }, [router, attempt.attempt_id]);
 
   const flush = useCallback(async () => {
     for (const [qid, sel] of [...pending.current.entries()]) {
@@ -77,6 +77,17 @@ export function QuizPlayer({ content }: { content: AttemptContent }) {
     return () => window.clearInterval(id);
   }, [deadline, finish]);
 
+  // Warn before leaving mid-attempt: the server timer keeps running if the tab closes.
+  useEffect(() => {
+    const warn = (e: BeforeUnloadEvent) => {
+      if (finishing.current) return;
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, []);
+
   // Coarse screen-reader announcements only (never every second).
   const secs = Math.ceil(remaining / 1000);
   useEffect(() => {
@@ -110,6 +121,22 @@ export function QuizPlayer({ content }: { content: AttemptContent }) {
   };
 
   const q = questions[index];
+
+  // Keyboard: A-D / 1-4 choose, arrows or N/P move between questions.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || dialogRef.current?.open || submitting) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
+      const k = e.key.toLowerCase();
+      const opt = "abcd".indexOf(k) >= 0 ? "abcd".indexOf(k) : "1234".indexOf(k);
+      if (opt >= 0 && opt < questions[index].options.length) { e.preventDefault(); void select(questions[index].id, opt); }
+      else if (k === "arrowright" || k === "n") setIndex((i) => Math.min(questions.length - 1, i + 1));
+      else if (k === "arrowleft" || k === "p") setIndex((i) => Math.max(0, i - 1));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
   const answeredCount = Object.keys(answers).length;
   const mm = String(Math.floor(secs / 60)).padStart(2, "0");
   const ss = String(secs % 60).padStart(2, "0");
@@ -124,7 +151,7 @@ export function QuizPlayer({ content }: { content: AttemptContent }) {
           </div>
         </div>
         <div style={{ textAlign: "right" }}>
-          <div className={`timer ${secs <= 30 ? "low" : ""}`} aria-hidden="true">{mm}:{ss}</div>
+          <div className={`timer ${secs <= 10 ? "low" : secs <= 60 ? "warn" : ""}`} aria-hidden="true">{mm}:{ss}</div>
           <div className="small muted" aria-live="polite">
             {saveState === "saving" && "Saving…"}
             {saveState === "saved" && "All answers saved"}
@@ -150,7 +177,8 @@ export function QuizPlayer({ content }: { content: AttemptContent }) {
             );
           })}
         </div>
-        <div className="row between">
+        <p className="small muted kbd-hint">Tip: press A–D to answer, ← → to move between questions.</p>
+        <div className="row between quiz-actions">
           <button className="secondary-button" type="button" onClick={() => setIndex((i) => Math.max(0, i - 1))} disabled={index === 0}>Previous</button>
           {index < questions.length - 1 ? (
             <button className="primary-button" type="button" onClick={() => setIndex((i) => i + 1)}>Next</button>
@@ -169,7 +197,7 @@ export function QuizPlayer({ content }: { content: AttemptContent }) {
           ))}
         </div>
         <div className="row between" style={{ marginTop: 16 }}>
-          <span className="small muted">Blue = answered</span>
+          <span className="small muted">Gold = answered</span>
           <button className="secondary-button" type="button" onClick={() => dialogRef.current?.showModal()} disabled={submitting}>Submit quiz</button>
         </div>
       </nav>

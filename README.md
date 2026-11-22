@@ -8,6 +8,12 @@ cp .env.example .env.local   # fill NEXT_PUBLIC_SUPABASE_URL / _ANON_KEY (public
 npm run dev
 ```
 
+## Offline demo mode (local only)
+To explore every screen without a Supabase project, add `NEXT_PUBLIC_DEMO_OFFLINE=true` to `.env.local` and restart `npm run dev`. The login page then shows two one-click accounts (Administrator and Student) backed by in-memory sample data (`src/lib/demo/`). Changes reset when the server restarts. **Never enable this in a deployed environment**: the demo session cookie is unsigned. Optional real demo accounts for a non-production Supabase project: `supabase/demo_accounts.sql`.
+
+## Design system
+Inter (variable font) with a greyish-black base, golden-brown accent and white text; tokens and contrast rules are in `docs/design-system.md`.
+
 Quality gate: `npm test && npm run typecheck && npm run lint && npm run build`.
 Database tests (real embedded PostgreSQL, no Docker): `npm run test:integration`.
 

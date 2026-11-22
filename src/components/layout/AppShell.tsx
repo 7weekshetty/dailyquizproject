@@ -72,10 +72,15 @@ export function AppShell({ children, isAdmin, displayName }: { children: React.R
             </ul>
           )}
         </nav>
-        <p className="small muted" style={{ marginTop: 24 }}>Signed in as <strong>{displayName}</strong></p>
-        <form action="/auth/signout" method="post">
-          <button className="secondary-button" type="submit"><LogOut size={16} aria-hidden="true" /> Sign out</button>
-        </form>
+        <div className="user-chip">
+          <div className="who">
+            <span className="avatar" aria-hidden="true">{displayName.trim().charAt(0).toUpperCase() || "?"}</span>
+            <div style={{ minWidth: 0 }}><div className="name">{displayName}</div><div className="role">{isAdmin ? "Administrator" : "Learner"}</div></div>
+          </div>
+          <form action="/auth/signout" method="post">
+            <button className="secondary-button" type="submit"><LogOut size={16} aria-hidden="true" /> Sign out</button>
+          </form>
+        </div>
       </aside>
       <main id="main" className="main-content">{children}</main>
     </div>

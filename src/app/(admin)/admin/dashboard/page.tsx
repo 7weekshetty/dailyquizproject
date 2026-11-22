@@ -15,9 +15,18 @@ type Overview = {
   recent_activity: { action: string; entity_type: string; created_at: string }[];
 };
 
+type Retention = {
+  new_learners_28d: number; d1_eligible: number; d1_returned: number; d7_eligible: number; d7_returned: number;
+  active_quiz_learners_7d: number; learners_4plus_days_7d: number; avg_quiz_days_7d: number | null;
+};
+const pct = (n: number, d: number) => (d === 0 ? "—" : `${Math.round((n / d) * 100)}%`);
+
 export default async function AdminDashboard() {
   const { supabase } = await requireAdmin();
-  const o = await rpc<Overview>(supabase, "admin_get_overview");
+  const [o, ret] = await Promise.all([
+    rpc<Overview>(supabase, "admin_get_overview"),
+    rpc<Retention>(supabase, "admin_get_retention").catch(() => null),
+  ]);
   const max = Math.max(1, ...o.trend.map((t) => t.started));
   return (
     <>
@@ -32,6 +41,18 @@ export default async function AdminDashboard() {
         <StatCard label="Timed out" value={o.attempts_timed_out} hint="Finalized by the deadline" />
         <StatCard label="Average / highest score" value={o.average_score === null ? "—" : `${o.average_score} / ${o.highest_score}`} />
       </div>
+      {ret && (
+        <section aria-labelledby="habit-heading" style={{ marginTop: 24 }}>
+          <h2 id="habit-heading">Habit and retention</h2>
+          <p className="muted small">Goal: more learners finishing a quiz on 4 or more days a week. Based on learners who joined in the last 28 days.</p>
+          <div className="grid cols-4">
+            <StatCard label="Came back next day" value={pct(ret.d1_returned, ret.d1_eligible)} hint={`${ret.d1_returned} of ${ret.d1_eligible} learners`} accent />
+            <StatCard label="Back within 7 days" value={pct(ret.d7_returned, ret.d7_eligible)} hint={`${ret.d7_returned} of ${ret.d7_eligible} learners`} />
+            <StatCard label="Quiz days per week" value={ret.avg_quiz_days_7d ?? "—"} hint={`Average across ${ret.active_quiz_learners_7d} active learners`} />
+            <StatCard label="4+ quiz days (7d)" value={ret.learners_4plus_days_7d} hint="Learners meeting the goal" />
+          </div>
+        </section>
+      )}
       <div className="grid cols-2" style={{ marginTop: 24 }}>
         <section className="panel">
           <h2>Attempts started, last 14 days</h2>

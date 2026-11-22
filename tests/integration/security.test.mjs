@@ -96,7 +96,7 @@ test("every admin RPC rejects learners and anonymous callers", async () => {
     ["validate_quiz_publication", [rid]], ["publish_daily_quiz", [rid]], ["admin_archive_quiz", [rid]],
     ["admin_get_quizzes", ["{}"]], ["admin_get_quiz", [rid]], ["admin_get_users", ["{}"]],
     ["admin_set_account_status", [rid, "suspended", null]], ["admin_set_user_role", [rid, "admin"]],
-    ["admin_get_overview", []], ["admin_get_analytics", [30]], ["admin_get_attempts", ["{}"]], ["get_admin_audit_logs", ["{}"]],
+    ["admin_get_overview", []], ["admin_get_retention", []], ["admin_get_analytics", [30]], ["admin_get_attempts", ["{}"]], ["get_admin_audit_logs", ["{}"]],
   ];
   for (const [fn, args] of calls) {
     await rejects(ctx.rpc(alice, fn, ...args), "DQ_FORBIDDEN");

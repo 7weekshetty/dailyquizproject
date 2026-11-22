@@ -11,8 +11,9 @@ import type { Review } from "@/types";
 
 export const metadata: Metadata = { title: "Results" };
 
-export default async function ResultsPage({ params }: { params: Promise<{ attemptId: string }> }) {
+export default async function ResultsPage({ params, searchParams }: { params: Promise<{ attemptId: string }>; searchParams: Promise<{ show?: string }> }) {
   const { attemptId } = await params;
+  const wrongOnly = (await searchParams).show === "wrong";
   if (!z.string().uuid().safeParse(attemptId).success) notFound();
   const { supabase } = await requireProfile();
 
@@ -31,8 +32,18 @@ export default async function ResultsPage({ params }: { params: Promise<{ attemp
   return (
     <>
       <PageHead title={review.quiz.title} subtitle={`${formatQuizDate(review.quiz.quiz_date)} · submitted ${a.finalized_at ? formatIst(a.finalized_at) : ""}`} />
+      <section className="score-hero" aria-label="Your score">
+        <div className="score-big" aria-label={`${a.score} out of 100`}>{a.score}<span>/100</span></div>
+        <div>
+          <p className="score-msg">{(a.score ?? 0) >= 80 ? "Excellent work!" : (a.score ?? 0) >= 50 ? "Good effort. Keep the streak going." : "Every attempt teaches something. Review the answers below."}</p>
+          <p className="muted small">{a.finalization_type === "timeout" ? "Time ran out, and your saved answers were scored." : "Submitted by you."}</p>
+          <div className="row">
+            <Link className="primary-button" href="/leaderboards">See leaderboards</Link>
+            <Link className="secondary-button" href="/dashboard">Back to dashboard</Link>
+          </div>
+        </div>
+      </section>
       <div className="grid cols-4" style={{ marginBottom: 24 }}>
-        <StatCard label="Score" value={`${a.score}/100`} hint={a.finalization_type === "timeout" ? "Time ran out" : "Submitted by you"} />
         <StatCard label="Correct" value={a.correct_count ?? 0} />
         <StatCard label="Wrong" value={a.incorrect_count ?? 0} />
         <StatCard label="Unanswered" value={a.unanswered_count ?? 0} />
@@ -41,7 +52,18 @@ export default async function ResultsPage({ params }: { params: Promise<{ attemp
 
       {!review.revealed && <Alert kind="info">Answers and explanations for this quiz will be revealed after it closes at midnight IST.</Alert>}
 
-      {review.questions.map((q) => (
+      <nav className="q-markers" aria-label="Jump to a question">
+        {review.questions.map((q) => (
+          <a key={q.id} href={`#q-${q.order}`} className={q.selected_option === null ? "skip" : q.is_correct ? "ok" : "bad"} aria-label={`Question ${q.order}: ${q.selected_option === null ? "unanswered" : q.is_correct ? "correct" : "incorrect"}`}>{q.order}</a>
+        ))}
+      </nav>
+      <nav className="tabs" aria-label="Filter questions">
+        <Link href={`/results/${attemptId}`} aria-current={wrongOnly ? undefined : "page"}>All questions</Link>
+        <Link href={`/results/${attemptId}?show=wrong`} aria-current={wrongOnly ? "page" : undefined}>Needs review</Link>
+      </nav>
+      {wrongOnly && review.questions.every((q) => q.is_correct) && <Alert kind="success">Nothing to review. Every answer was correct.</Alert>}
+
+      {review.questions.filter((q) => !wrongOnly || !q.is_correct).map((q) => (
         <article key={q.id} className="panel" style={{ marginBottom: 16 }} aria-labelledby={`q-${q.order}`}>
           <div className="row between">
             <span className="small muted">Question {q.order}{q.category ? ` · ${q.category}` : ""}</span>

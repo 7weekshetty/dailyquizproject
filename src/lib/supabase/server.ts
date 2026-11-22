@@ -1,8 +1,11 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { requireSupabaseEnv } from "./env";
+import { asClient, getDemoUserId } from "../demo/session";
 
 export async function createClient() {
+  const demoUser = await getDemoUserId();
+  if (demoUser) return asClient(demoUser); // offline demo session
   const { url, key } = requireSupabaseEnv();
   const cookieStore = await cookies();
   return createServerClient(url, key, {

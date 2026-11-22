@@ -50,7 +50,7 @@ export default async function LeaderboardsPage({ searchParams }: { searchParams:
             <tbody>
               {lb.rows.map((r, i) => (
                 <tr key={`${r.rank}-${i}`} className={r.is_me ? "me" : undefined}>
-                  <td>#{r.rank}</td>
+                  <td>{r.rank <= 3 ? <span className={`rank-medal rank-${r.rank}`} aria-label={`Rank ${r.rank}`}>{r.rank}</span> : <span className="rank-n">#{r.rank}</span>}</td>
                   <td>{r.display_name}{r.is_me && <span className="badge success" style={{ marginLeft: 8 }}>You</span>}</td>
                   <td className="num">{r.points}</td>
                   <td className="num">{r.correct_count}</td>

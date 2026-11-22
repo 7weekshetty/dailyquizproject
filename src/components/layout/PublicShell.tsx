@@ -7,7 +7,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
         <Link href="/" className="brand" style={{ marginBottom: 0 }}><strong>DailyQuiz</strong><span>by fundabuoy</span></Link>
         <nav aria-label="Public" className="row">
           <Link href="/how-it-works">How it works</Link>
-          <Link className="secondary-button" href="/login">Sign in</Link>
+          <Link href="/login">Sign in</Link>
           <Link className="primary-button" href="/signup">Create account</Link>
         </nav>
       </header>

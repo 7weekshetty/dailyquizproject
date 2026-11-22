@@ -5,12 +5,20 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { rpc } from "@/lib/rpc";
 import { errorMessage } from "@/lib/errors";
+import { getDemoUserId } from "@/lib/demo/session";
+import { demoUpdateDisplayName } from "@/lib/demo/store";
 
 export type SimpleState = { error?: string; message?: string } | undefined;
 
 export async function updateDisplayName(_prev: SimpleState, formData: FormData): Promise<SimpleState> {
   const parsed = z.object({ display_name: z.string().trim().min(1, "Enter a display name").max(60, "At most 60 characters") }).safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
+  const demoUser = await getDemoUserId();
+  if (demoUser) {
+    demoUpdateDisplayName(demoUser, parsed.data.display_name);
+    revalidatePath("/", "layout");
+    return { message: "Saved." };
+  }
   const supabase = await createClient();
   const {
     data: { user },

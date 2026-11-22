@@ -1,12 +1,17 @@
 "use client";
 
-export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
+import Link from "next/link";
+
+export default function GlobalError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <main id="main" className="public-main">
-      <div className="panel auth-card" role="alert">
+      <div className="panel error-page">
         <h1>Something went wrong</h1>
-        <p className="muted">We could not load this page. Your quiz progress is saved on the server. Please try again.</p>
-        <button className="primary-button" onClick={reset}>Try again</button>
+        <p className="muted">We couldn&apos;t load this page. Your quiz answers are saved on the server, so nothing you submitted has been lost.</p>
+        <div className="row" style={{ justifyContent: "center" }}>
+          <button className="primary-button" type="button" onClick={() => reset()}>Try again</button>
+          <Link className="secondary-button" href="/dashboard">Back to dashboard</Link>
+        </div>
       </div>
     </main>
   );

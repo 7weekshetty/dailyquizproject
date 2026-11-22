@@ -23,5 +23,14 @@ Shared competition ranks (1,2,2,4). Daily: score desc, time asc, finalized_at as
 - Average/median/highest score and score distribution: finalized attempts only (timed-out included, scored on saved answers).
 - *Correct rate* per question: correct answers / finalized attempts of that quiz.
 
+## Product analytics (migration 0008)
+A minimal first-party event log (`public.events`: `app_open`, `quiz_start`, `quiz_submit`, plus learner and IST date; no free text, no device data) answers one question: do learners come back and finish a quiz on 4+ days a week? Learners write only through `track_event` (unknown names ignored, one `app_open` per learner per IST day); the table has RLS and no grants, so it is unreadable directly. `admin_get_retention` returns aggregates only for learners who joined in the last 28 IST days: next-day return, return within 7 days, average quiz days per week, and learners with 4+ quiz days. The app calls `track_event` best-effort (`src/lib/track.ts`); a failure never affects the page. Rows are deleted with the profile (`on delete cascade`).
+
+## Offline demo layer (development only)
+When `NEXT_PUBLIC_DEMO_OFFLINE=true` and a `dq_demo` cookie is present, `createClient()` returns a marker client and `rpc()` dispatches to an in-memory implementation of the same RPC contracts (`src/lib/demo/store.ts`) instead of Supabase. Pages, actions and components are unchanged. Data lives in the Node process and resets on restart. See docs/security.md for the risk.
+
+## Frontend conventions
+One stylesheet (`src/app/globals.css`) with design tokens; server components fetch via `rpc()`; client components only for the quiz player, navigation and forms. See docs/design-system.md.
+
 ## Not implemented (by design, documented)
-Practice mode, institutions and institution leaderboards, global search, bulk-invite Edge Function, Playwright e2e. None are shown in the UI.
+Practice mode, institutions and institution leaderboards, global search, bulk-invite Edge Function, Playwright e2e, reminders, topic-based quizzes. None are shown in the UI.
