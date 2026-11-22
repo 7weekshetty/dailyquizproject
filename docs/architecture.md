@@ -32,8 +32,11 @@ When `NEXT_PUBLIC_DEMO_OFFLINE=true` and a `dq_demo` cookie is present, `createC
 ## Question import
 CSV import is validated twice: in the browser for row-level feedback (`src/lib/csv.mjs`) and again in `admin_import_questions`. The import page offers a downloadable template built by `buildQuestionCsvTemplate`, which is unit-tested against the same validator so the template can never drift from the accepted format.
 
+## Leaderboards
+One shared server component (`src/features/leaderboards/LeaderboardView.tsx`) renders the leaderboard for both the learner page (`/leaderboards`) and the admin page (`/admin/leaderboards`); each page passes its own `basePath`. Data still comes only from the `get_leaderboard` RPC, which is the same for admins and learners (admins see the same public fields as everyone: display name, rank, points, correct count, time).
+
 ## Frontend conventions
-One stylesheet (`src/app/globals.css`) with design tokens for two colour modes (`data-theme` on `<html>`, chosen by a toggle and saved in localStorage; Poppins display + Inter body); server components fetch via `rpc()`; client components only for the quiz player, navigation and forms. See docs/design-system.md.
+One stylesheet (`src/app/globals.css`) with design tokens for a single colour theme (Poppins display + Inter body); server components fetch via `rpc()`; client components only for the quiz player, navigation and forms. See docs/design-system.md.
 
 ## Not implemented (by design, documented)
 Practice mode, institutions and institution leaderboards, global search, bulk-invite Edge Function, Playwright e2e, reminders, topic-based quizzes. None are shown in the UI.

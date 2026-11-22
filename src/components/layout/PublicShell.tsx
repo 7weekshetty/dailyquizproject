@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Brand } from "@/components/ui/Brand";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export function PublicShell({ children }: { children: React.ReactNode }) {
   return (
@@ -9,7 +8,6 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
         <Brand flush />
         <nav aria-label="Public" className="row">
           <Link href="/how-it-works">How it works</Link>
-          <ThemeToggle />
           <Link href="/login">Sign in</Link>
           <Link className="primary-button" href="/signup">Create account</Link>
         </nav>

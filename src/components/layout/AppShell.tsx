@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Brand } from "@/components/ui/Brand";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
@@ -30,6 +29,7 @@ const ADMIN: Item[] = [
   { href: "/admin/categories", label: "Categories", icon: FolderTree },
   { href: "/admin/users", label: "Users", icon: Users },
   { href: "/admin/attempts", label: "Attempts", icon: ClipboardList },
+  { href: "/admin/leaderboards", label: "Leaderboards", icon: Trophy },
   { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/admin/audit-logs", label: "Audit logs", icon: ScrollText },
 ];
@@ -79,7 +79,6 @@ export function AppShell({ children, isAdmin, displayName }: { children: React.R
             <span className="avatar" aria-hidden="true">{displayName.trim().charAt(0).toUpperCase() || "?"}</span>
             <div style={{ minWidth: 0 }}><div className="name">{displayName}</div><div className="role">{isAdmin ? "Administrator" : "Learner"}</div></div>
           </div>
-          <ThemeToggle withLabel />
           <form action="/auth/signout" method="post">
             <button className="secondary-button" type="submit"><LogOut size={16} aria-hidden="true" /> Sign out</button>
           </form>

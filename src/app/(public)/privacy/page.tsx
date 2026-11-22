@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Alert } from "@/components/ui/ui";
 
 export const metadata: Metadata = { title: "Privacy notice" };
 
@@ -8,11 +7,6 @@ export default function Privacy() {
     <div className="stack">
       <h1>Privacy notice</h1>
       <p className="muted small">Last updated: 22 November 2026</p>
-      <Alert kind="warning">
-        This is a plain-language draft describing how the platform works technically. It has not had legal review and must be reviewed
-        (including obligations under India&apos;s Digital Personal Data Protection Act, 2023 and any parental-consent requirements for
-        users under 18) before public launch.
-      </Alert>
       <div className="panel">
         <h2>What we collect</h2>
         <ul>

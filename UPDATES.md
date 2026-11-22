@@ -58,10 +58,29 @@ Last updated: 2026-11-22 (revised after the contrast, documentation and privacy 
 - **Privacy notice rewritten** (`src/app/(public)/privacy/page.tsx`): now covers the optional "preparing for" answer, the three activity records, how data is used, essential cookies only, retention, and that administrators see only combined totals. Still a draft pending legal review.
 - **Working agreement:** documentation is updated in the same change as the code it describes.
 
+### 1.22 Yellow primary buttons (2026-11-22)
+- Primary buttons ("Create a free account", "Open today's quiz", Sign in, Submit, Import and similar), active tabs, selected answers, answered-question markers and the hero button are now yellow `#FFF500` with near-black text (18.1:1), hover `#E8DC00`. Text selection and the progress bar follow. The hero card and avatar stay blue. Contrast on the yellow replaces the earlier white-on-blue figures in docs/design-system.md. Not verified in a browser.
+
+### 1.21 Headings back to white (2026-11-22)
+- All-yellow headings were too much. Headings (h1 to h4) are now white Poppins; yellow is kept for small touches: links, key figures, active states, the highlighted words in the landing headline, the focus ring and a new short 40px yellow bar under each page title. Contrast improves (white on the page is 12.8:1 or better). Not verified in a browser.
+
+### 1.20 One theme: light/dark modes removed (2026-11-22)
+- Removed the light mode, the toggle button (sidebar, public header, sign-in header) and the saved-preference script. The site now has a single theme: the former dark theme (deep-blue gradient background, deep-navy surfaces, white text) with **yellow `#FFF500` as the emphasis colour** instead of light blue, i.e. headings, links, key figures, active states, the highlighted words on the landing headline and the focus ring. Buttons, active tabs and the hero card stay blue (white text, 5.3:1 or better). Rank medals unchanged.
+- Also fixed a latent bug: link hover changed text colour on every link, including links styled as buttons (yellow text on a yellow button); hover now applies only to plain links.
+- Files: `src/app/globals.css` (merged to one token block), `src/app/layout.tsx`, `AppShell.tsx`, `PublicShell.tsx`, `(auth)/layout.tsx`; deleted `src/components/ui/ThemeToggle.tsx`. `docs/design-system.md` rewritten for one theme. Entries 1.12 to 1.19 that describe two modes are history.
+- Verified: type check and lint clean, 21 unit tests pass, all learner/admin/public pages render (demo mode for signed-in pages). **Not verified in a browser**: the look of yellow headings and links on the blue gradient on every page.
+
+### 1.19 Admin leaderboards, dark-mode blue gradient, original yellow back, caution banners removed (2026-11-22)
+- **Admin leaderboards:** new Leaderboards item in the admin sidebar (`/admin/leaderboards`). The learner and admin pages share one component (`src/features/leaderboards/LeaderboardView.tsx`); daily, weekly and all-time tabs and paging work on both. Checked in offline demo mode (admin pages 200; a learner opening the admin URL is still redirected away).
+- **Dark mode:** page background is now a darker blue gradient (`115deg, #0B3262, #08244A 28%, #051A35 62%, #000204`). To keep the look coherent, cards, inputs, sidebar and the top bars were also changed from graphite to deep-navy translucent surfaces; light-blue emphasis kept; muted text nudged to `#c9d3e3`.
+- **Light mode yellow:** the original `#FFF500` is back for accent text, buttons, hero button and focus ring (the two softened versions, entries 1.17, are superseded). Contrast numbers restored in docs/design-system.md.
+- **Privacy and Terms:** the yellow "draft / no legal review" caution banner at the top of both pages was removed. **Still open:** the legal review itself (DPDP Act 2023, parental consent for under-18s); with the banner gone the pages read as final, so schedule that review before promoting the site.
+- Verified: type check and lint clean; pages render in demo mode. **Not verified in a browser:** the look of both modes, and the new dark gradient on every page.
+
 ### 1.18 Pushed and deployed: themes, typography, logo, yellow (commit 9643018)
 - GitHub CI green; Vercel auto-deployed; live site verified as described in PROJECT_STATUS.md. No new migration, so Supabase was left unchanged (migration 0008 was applied earlier).
 
-### 1.17 Softer yellow in light mode
+### 1.17 Softer yellow in light mode (SUPERSEDED by 1.19: original yellow restored)
 - The pure brand yellow `#FFF500` was too vibrant against the blue gradient (fully saturated lemon-green-leaning yellow, vibrates next to saturated blue, tiring in large fills). Light mode now uses a warmer, softer yellow: `#FFEA70` for highlighted text, key figures and active states, and `#FFE14D` (hover `#F5D53A`) for primary buttons, with near-black text (16.0:1). The owner then asked for "soft, a little bit bright", so the values were nudged brighter than the first softening (`#FFE07A` / `#FFD23F`). Rationale and the one-block revert are in `docs/design-system.md`. `--brand-yellow #FFF500` stays as the reference brand token. Not verified in a browser.
 
 ### 1.16 Logo layout

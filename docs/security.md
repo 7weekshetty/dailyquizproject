@@ -24,5 +24,5 @@
 ## Known limitations
 - No global rate limiting (serverless); add a shared mechanism (e.g. Vercel WAF rate-limit rules) before public launch.
 - `npm audit` reports advisories in Next's bundled PostCSS (moderate); the suggested fix is a major upgrade (Next 16) and is deferred.
-- Privacy/terms pages are drafts pending legal review (DPDP Act 2023, minors/parental consent). Account deletion and leaderboard treatment are undefined; FKs currently restrict deletion of users with attempts.
+- Privacy/terms pages are drafts pending legal review (the in-app caution banner was removed at the owner's request on 2026-11-22, so the pages now look final; the review is still outstanding) (DPDP Act 2023, minors/parental consent). Account deletion and leaderboard treatment are undefined; FKs currently restrict deletion of users with attempts.
 - Leaderboards require sign-in (not anonymous-public).
