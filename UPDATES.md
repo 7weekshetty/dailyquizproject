@@ -58,6 +58,9 @@ Last updated: 2026-11-22 (revised after the contrast, documentation and privacy 
 - **Privacy notice rewritten** (`src/app/(public)/privacy/page.tsx`): now covers the optional "preparing for" answer, the three activity records, how data is used, essential cookies only, retention, and that administrators see only combined totals. Still a draft pending legal review.
 - **Working agreement:** documentation is updated in the same change as the code it describes.
 
+### 1.18 Pushed and deployed: themes, typography, logo, yellow (commit 9643018)
+- GitHub CI green; Vercel auto-deployed; live site verified as described in PROJECT_STATUS.md. No new migration, so Supabase was left unchanged (migration 0008 was applied earlier).
+
 ### 1.17 Softer yellow in light mode
 - The pure brand yellow `#FFF500` was too vibrant against the blue gradient (fully saturated lemon-green-leaning yellow, vibrates next to saturated blue, tiring in large fills). Light mode now uses a warmer, softer yellow: `#FFEA70` for highlighted text, key figures and active states, and `#FFE14D` (hover `#F5D53A`) for primary buttons, with near-black text (16.0:1). The owner then asked for "soft, a little bit bright", so the values were nudged brighter than the first softening (`#FFE07A` / `#FFD23F`). Rationale and the one-block revert are in `docs/design-system.md`. `--brand-yellow #FFF500` stays as the reference brand token. Not verified in a browser.
 

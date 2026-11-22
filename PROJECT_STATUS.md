@@ -69,6 +69,9 @@ Caveat: integration tests use an emulated Supabase (stub `auth` schema, roles, d
 ## Security review
 See `docs/security.md`. Automated checks pass locally. Not yet verified: behaviour against real Supabase Auth, PostgREST schema cache, real JWTs.
 
+## Deployment check: theme and brand update (2026-11-22, commit 9643018)
+- GitHub CI success; Vercel status success (auto-deployed from main). Live probe of https://dailyquizproject.vercel.app: / 200 with the light theme default, "One Quiz. Every Day." and the theme toggle; /login 200; /privacy 200; /dashboard 307 to /login when signed out; served CSS contains Poppins, the light gradient, the dark light-blue (#6CB2FF) and the softened yellow (#FFE14D). No database change in this release, so nothing was applied to Supabase. Not exercised: signed-in flows and the visual result in a browser.
+
 ## Deployment check after push (2026-11-22)
 - Commit a1af80a (CSV template): GitHub CI success; Vercel commit status "success". Live probe of https://dailyquizproject.vercel.app: / 200 and shows the new headline "One Quiz. Every Day.", /login 200, /dashboard 307 to /login when signed out. Not exercised: any signed-in flow on production, including the CSV template download.
 - No new database migration since 0008, so there was nothing further to apply to Supabase.
